@@ -13,6 +13,25 @@
     <main>
       <ol id="infi-list"></ol>
     </main>
-    <script src="./script.js"></script>
+    <script src="./script.js">
+		const list = document.getElementById("infi-list");
+let count = 1;
+
+function addItems(n) {
+    for (let i = 0; i < n; i++) {
+        const li = document.createElement("li");
+        li.textContent = "Item " + count;
+        list.appendChild(li);
+        count++;
+    }
+}addItems(10);
+
+// Add 2 more items when user reaches bottom
+window.addEventListener("scroll", function () {
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight) {
+        addItems(2);
+    }
+});
+	</script>
   </body>
 </html>
